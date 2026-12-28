@@ -49,7 +49,7 @@
       background-position: 0 0, 10px 12px;
     }
 
-    /* ================= PANTALLA 1: SOBRE LIMPIO SIN FOTO DE FONDO ================= */
+    /* ================= PANTALLA 1: SOBRE MARFIL CON NUEVA DIMENSIÓN Y MOVIMIENTO ================= */
     #envelope-overlay {
       position: fixed;
       inset: 0;
@@ -70,11 +70,17 @@
     }
 
     .envelope-stage {
-      perspective: 1500px;
-      width: min(92vw, 500px);
-      height: min(63vw, 336px);
+      perspective: 1600px;
+      width: min(94vw, 620px);
+      height: min(68vw, 430px);
       position: relative;
       cursor: pointer;
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.72s, opacity 0.9s ease 0.85s;
+    }
+
+    #envelope-overlay.opening .envelope-stage {
+      transform: translateY(82vh) scale(0.96);
+      opacity: 0;
     }
 
     .envelope {
@@ -98,7 +104,6 @@
       z-index: 1;
     }
 
-    /* Tarjeta que emerge limpia al abrir */
     .letter-card {
       position: absolute;
       left: 6%;
@@ -121,17 +126,16 @@
     }
 
     .envelope.open .letter-card {
-      transform: translateY(-54%);
+      transform: translateY(-66%);
     }
 
     .letter-card .script-names {
       font-family: 'Alex Brush', cursive;
-      font-size: clamp(2.1rem, 6.2vw, 2.9rem);
+      font-size: clamp(2.1rem, 6.2vw, 3.1rem);
       color: var(--gold);
       line-height: 1.05;
     }
 
-    /* Pliegues laterales */
     .envelope-pocket {
       position: absolute;
       inset: 0;
@@ -169,7 +173,6 @@
       filter: brightness(0.97) drop-shadow(0 -2px 5px rgba(58, 52, 38, 0.1));
     }
 
-    /* Solapa superior sin imagen interior para abrirse limpia */
     .envelope-flap {
       position: absolute;
       top: 0; left: 0; right: 0;
@@ -202,14 +205,13 @@
       z-index: 1;
     }
 
-    /* Sello de lacre verde oliva */
     .wax-seal {
       position: absolute;
       top: 56%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: clamp(66px, 16vw, 80px);
-      height: clamp(78px, 19vw, 94px);
+      width: clamp(68px, 16vw, 84px);
+      height: clamp(80px, 19vw, 98px);
       border-radius: 50% 48% 52% 49% / 49% 52% 48% 51%;
       background:
         radial-gradient(circle at 30% 26%, rgba(154, 168, 134, 0.96) 0%, rgba(94, 107, 78, 0.98) 54%, rgba(62, 72, 50, 1) 100%);
@@ -237,7 +239,7 @@
     .wax-seal span {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
-      font-size: clamp(1.05rem, 2.8vw, 1.28rem);
+      font-size: clamp(1.08rem, 2.8vw, 1.32rem);
       letter-spacing: 0.08em;
       color: rgba(250, 244, 228, 0.94);
       text-shadow: 0 1px 2px rgba(25, 30, 20, 0.55);
@@ -262,6 +264,11 @@
       text-transform: uppercase;
       color: var(--olive-dark);
       animation: pulse 2.2s infinite ease-in-out;
+      transition: opacity 0.4s ease;
+    }
+
+    #envelope-overlay.opening .tap-hint {
+      opacity: 0;
     }
 
     @keyframes pulse {
@@ -364,7 +371,27 @@
       display: block;
     }
 
-    /* Ceremonia con imagen circular al lado */
+    /* Imagen vertical debajo del Dress Code (laguna.jpg) */
+    .dresscode-img-wrap {
+      width: min(76vw, 340px);
+      margin: 26px auto 0;
+      padding: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--bone-dark);
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(45,42,32,0.12);
+      overflow: hidden;
+    }
+
+    .dresscode-img-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
     .ceremony-layout {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -433,7 +460,6 @@
       margin-top: 8px;
     }
 
-    /* Regalos y Música simétricos */
     .dual-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -582,7 +608,7 @@
 
   <button id="music-btn" title="Reproducir / Pausar música" aria-label="Reproducir o pausar música">♪</button>
 
-  <!-- PANTALLA 1: SOLO EL SOBRE CON SELLO VERDE OLIVA -->
+  <!-- PANTALLA 1: SOLO EL SOBRE MARFIL CON SELLO VERDE OLIVA -->
   <div id="envelope-overlay">
     <div class="envelope-stage" id="envelope-trigger" role="button" tabindex="0" aria-label="Abrir invitación">
       <div class="envelope" id="envelope">
@@ -667,7 +693,7 @@
       </div>
     </section>
 
-    <!-- PÁGINA 4: DRESS CODE -->
+    <!-- PÁGINA 4: DRESS CODE + laguna.jpg DEBAJO -->
     <section class="full-section paper-bg">
       <div class="section-inner">
         <h2 class="section-title">Dress Code</h2>
@@ -675,6 +701,9 @@
         <p class="quote" style="margin-bottom:0; max-width:480px;">
           Te pedimos evitar vestir de <strong style="font-style:normal; color:var(--olive);">blanco</strong> y <strong style="font-style:normal; color:var(--olive);">amarillo</strong>.
         </p>
+        <div class="dresscode-img-wrap">
+          <img src="laguna.jpg" alt="Acuarela de referencia para Dress Code" />
+        </div>
       </div>
     </section>
 
@@ -725,7 +754,7 @@
     <!-- PÁGINA 7: CIERRE CON FONDO VERDE OLIVA -->
     <section class="full-section closing-bg">
       <div class="section-inner">
-        <h2 class="script-hero" style="color:var(--butter-soft); margin-bottom:10px;">Con amor,<br /> Jais &amp; Gregory</h2>
+        <h2 class="script-hero" style="color:var(--butter-soft); margin-bottom:10px;">Con amor, Jais &amp; Gregory</h2>
         <div class="divider" style="background:linear-gradient(90deg, transparent, rgba(250,241,206,0.7), transparent);"></div>
         <p style="letter-spacing:0.3em; text-transform:uppercase; font-size:0.95rem; color:rgba(252,251,248,0.92);">27 · 03 · 2027</p>
       </div>
@@ -753,10 +782,14 @@
       }).catch(() => {});
 
       setTimeout(() => {
+        overlay.classList.add('opening');
+        main.classList.add('visible');
+      }, 720);
+
+      setTimeout(() => {
         document.body.classList.remove('locked');
         overlay.classList.add('hidden');
-        main.classList.add('visible');
-      }, 1700);
+      }, 1950);
     }
 
     trigger.addEventListener('click', openEnvelope);
