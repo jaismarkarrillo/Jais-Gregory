@@ -49,7 +49,7 @@
       background-position: 0 0, 10px 12px;
     }
 
-    /* ================= PANTALLA 1: SOBRE A PANTALLA COMPLETA ================= */
+    /* ================= PANTALLA 1: SOBRE REAL TIPO VIDEO (SOLAPA EN V + APERTURA DIRECTA) ================= */
     #envelope-overlay {
       position: fixed;
       inset: 0;
@@ -57,17 +57,14 @@
       height: 100vh;
       height: 100dvh;
       z-index: 100;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(160deg, #ECE6D9 0%, #C8D0BE 52%, #8A967B 100%);
-      transition: opacity 0.85s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+      overflow: hidden;
+      perspective: 1800px;
+      cursor: pointer;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
     }
 
     #envelope-overlay.opening {
       opacity: 0;
-      transform: translateY(28px);
     }
 
     #envelope-overlay.hidden {
@@ -76,140 +73,119 @@
       pointer-events: none;
     }
 
-    .envelope-stage {
-      perspective: 1600px;
-      width: 100%;
-      height: 100%;
-      position: relative;
-      cursor: default;
-    }
-
-    .envelope {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: url('papel_sobre.jpg') center/cover no-repeat, #F4EEE2;
-      transform-style: preserve-3d;
-    }
-
-    .envelope-interior {
+    .env-base {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, #EAE3D5 0%, #F7F3EA 100%);
+      background: url('papel_sobre.jpg') center/cover no-repeat, #F3ECE0;
       z-index: 1;
     }
 
-    .envelope-pocket {
+    /* Pliegues laterales y base del sobre para dar volumen real */
+    .env-folds {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .env-folds::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('papel_sobre.jpg') center/cover no-repeat, #EFE7D8;
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+      filter: brightness(0.95) drop-shadow(0 -6px 14px rgba(40, 44, 34, 0.16));
+    }
+
+    .env-crease-lines {
       position: absolute;
       inset: 0;
       z-index: 3;
       pointer-events: none;
-      overflow: hidden;
+      background:
+        linear-gradient(28deg, transparent 49.4%, rgba(94, 107, 78, 0.22) 50%, transparent 50.6%),
+        linear-gradient(-28deg, transparent 49.4%, rgba(94, 107, 78, 0.22) 50%, transparent 50.6%);
     }
 
-    .envelope-pocket::before,
-    .envelope-pocket::after {
+    /* Solapa superior en V invertida (punta hacia abajo, como en el video) */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 76%;
+      z-index: 4;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease 0.25s;
+      filter: drop-shadow(0 14px 24px rgba(34, 38, 28, 0.24));
+    }
+
+    .env-flap::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: url('papel_sobre.jpg') center/cover no-repeat, #F4EEE2;
+      background: url('papel_sobre.jpg') center/cover no-repeat, #F7F2E7;
+      clip-path: polygon(0 0, 100% 0, 50% 82%);
     }
 
-    .envelope-pocket::before {
-      clip-path: polygon(0 0, 50% 56%, 0 100%);
-      filter: brightness(0.985) drop-shadow(2px 0 4px rgba(58, 52, 38, 0.12));
-    }
-
-    .envelope-pocket::after {
-      clip-path: polygon(100% 0, 50% 56%, 100% 100%);
-      filter: brightness(0.96) drop-shadow(-2px 0 4px rgba(58, 52, 38, 0.12));
-    }
-
-    .envelope-bottom {
+    .env-flap::after {
+      content: "";
       position: absolute;
       inset: 0;
-      z-index: 4;
-      background: url('papel_sobre.jpg') center/cover no-repeat, #F1EAE0;
-      clip-path: polygon(0 100%, 50% 47%, 100% 100%);
-      pointer-events: none;
-      filter: brightness(0.97) drop-shadow(0 -2px 5px rgba(58, 52, 38, 0.1));
+      clip-path: polygon(0 0, 100% 0, 50% 82%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, rgba(94,107,78,0.08) 78%, rgba(72,83,59,0.22) 100%);
     }
 
-    .envelope-flap {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 58%;
-      transform-origin: top center;
-      transform-style: preserve-3d;
-      transition: transform 0.78s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.35s;
-      z-index: 5;
+    #envelope-overlay.open .env-flap {
+      transform: rotateX(155deg) translateY(-12%);
+      opacity: 0;
     }
 
-    .flap-front, .flap-back {
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      backface-visibility: hidden;
-    }
-
-    .flap-front {
-      background: url('papel_sobre.jpg') center/cover no-repeat, #F8F3E8;
-      filter: brightness(1.01) drop-shadow(0 7px 12px rgba(45, 40, 28, 0.16));
-    }
-
-    .flap-back {
-      transform: rotateX(180deg);
-      background: linear-gradient(180deg, #EFE9DC 0%, #DFD5C2 100%);
-    }
-
-    .envelope.open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
-
+    /* Sello de lacre ovalado verde oliva */
     .wax-seal {
       position: absolute;
       top: 56%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: clamp(74px, 18vw, 96px);
-      height: clamp(88px, 21vw, 112px);
+      width: clamp(82px, 20vw, 104px);
+      height: clamp(96px, 23vw, 122px);
       border-radius: 50% 48% 52% 49% / 49% 52% 48% 51%;
       background:
-        radial-gradient(circle at 30% 26%, rgba(154, 168, 134, 0.96) 0%, rgba(94, 107, 78, 0.98) 54%, rgba(62, 72, 50, 1) 100%);
+        radial-gradient(circle at 30% 26%, rgba(154, 168, 134, 0.97) 0%, rgba(94, 107, 78, 0.99) 55%, rgba(62, 72, 50, 1) 100%);
       box-shadow:
-        0 10px 22px rgba(32, 36, 26, 0.34),
-        0 3px 6px rgba(32, 36, 26, 0.22),
+        0 12px 26px rgba(32, 36, 26, 0.36),
+        0 4px 8px rgba(32, 36, 26, 0.22),
         inset 0 2px 5px rgba(255, 255, 255, 0.28),
         inset 0 -3px 6px rgba(30, 36, 24, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 6;
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      transition: transform 0.35s ease, opacity 0.35s ease;
     }
 
     .wax-seal::before {
       content: "";
       position: absolute;
-      inset: 8px;
+      inset: 9px;
       border-radius: 50%;
-      border: 1.5px solid rgba(250, 241, 206, 0.38);
+      border: 1.5px solid rgba(250, 241, 206, 0.4);
       box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28), 0 1px 1px rgba(255, 255, 255, 0.16);
     }
 
     .wax-seal span {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
-      font-size: clamp(1.12rem, 3vw, 1.4rem);
+      font-size: clamp(1.18rem, 3.2vw, 1.48rem);
       letter-spacing: 0.08em;
-      color: rgba(250, 244, 228, 0.94);
+      color: rgba(250, 244, 228, 0.95);
       text-shadow: 0 1px 2px rgba(25, 30, 20, 0.55);
       position: relative;
       z-index: 1;
     }
 
-    .envelope.open .wax-seal {
+    #envelope-overlay.open .wax-seal {
       opacity: 0;
       transform: translate(-50%, -50%) scale(0.75);
       pointer-events: none;
@@ -217,7 +193,7 @@
 
     .tap-hint {
       position: absolute;
-      bottom: clamp(44px, 10vh, 92px);
+      bottom: clamp(46px, 10vh, 96px);
       left: 50%;
       transform: translateX(-50%);
       z-index: 7;
@@ -227,10 +203,10 @@
       text-transform: uppercase;
       color: var(--olive-dark);
       animation: pulse 2.2s infinite ease-in-out;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
     }
 
-    #envelope-overlay.opening .tap-hint {
+    #envelope-overlay.open .tap-hint {
       opacity: 0;
     }
 
@@ -243,7 +219,7 @@
     #invitation-main {
       width: 100%;
       opacity: 0;
-      transition: opacity 0.9s ease;
+      transition: opacity 0.8s ease;
     }
 
     #invitation-main.visible {
@@ -589,22 +565,13 @@
 
   <button id="music-btn" title="Reproducir / Pausar música" aria-label="Reproducir o pausar música">♪</button>
 
-  <!-- PANTALLA 1: SOBRE A PANTALLA COMPLETA -->
-  <div id="envelope-overlay">
-    <div class="envelope-stage" id="envelope-trigger" role="button" tabindex="0" aria-label="Abrir invitación">
-      <div class="envelope" id="envelope">
-        <div class="envelope-interior"></div>
-        <div class="envelope-pocket"></div>
-        <div class="envelope-bottom"></div>
-
-        <div class="envelope-flap">
-          <div class="flap-front"></div>
-          <div class="flap-back"></div>
-        </div>
-
-        <div class="wax-seal"><span>J&amp;G</span></div>
-      </div>
-    </div>
+  <!-- PANTALLA 1: SOBRE REAL A PANTALLA COMPLETA -->
+  <div id="envelope-overlay" role="button" tabindex="0" aria-label="Abrir invitación">
+    <div class="env-base"></div>
+    <div class="env-folds"></div>
+    <div class="env-crease-lines"></div>
+    <div class="env-flap"></div>
+    <div class="wax-seal"><span>J&amp;G</span></div>
     <div class="tap-hint">Toca el sello para abrir</div>
   </div>
 
@@ -739,18 +706,21 @@
   </main>
 
   <script>
-    const trigger = document.getElementById('envelope-trigger');
-    const envelope = document.getElementById('envelope');
-    const overlay = document.getElementById('envelope-overlay');
-    const main = document.getElementById('invitation-main');
+    const trigger = document.getElementById('envelope-overlay');
     const audio = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-btn');
+    const main = document.getElementById('invitation-main');
     let opened = false;
 
     function openEnvelope() {
       if (opened) return;
       opened = true;
-      envelope.classList.add('open');
+
+      main.classList.add('visible');
+      document.body.classList.remove('locked');
+      document.getElementById('portada').scrollIntoView({ behavior: 'instant' });
+
+      trigger.classList.add('open');
 
       audio.play().then(() => {
         musicBtn.classList.add('playing');
@@ -758,15 +728,12 @@
       }).catch(() => {});
 
       setTimeout(() => {
-        overlay.classList.add('opening');
-        main.classList.add('visible');
-        document.body.classList.remove('locked');
-        document.getElementById('portada').scrollIntoView({ behavior: 'instant' });
-      }, 650);
+        trigger.classList.add('opening');
+      }, 480);
 
       setTimeout(() => {
-        overlay.classList.add('hidden');
-      }, 1500);
+        trigger.classList.add('hidden');
+      }, 1350);
     }
 
     trigger.addEventListener('click', openEnvelope);
@@ -774,7 +741,8 @@
       if (e.key === 'Enter' || e.key === ' ') openEnvelope();
     });
 
-    musicBtn.addEventListener('click', () => {
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       if (audio.paused) {
         audio.play().then(() => {
           musicBtn.classList.add('playing');
