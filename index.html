@@ -38,6 +38,7 @@
     body.locked {
       overflow: hidden;
       height: 100vh;
+      height: 100dvh;
     }
 
     .paper-bg {
@@ -49,7 +50,7 @@
       background-position: 0 0, 10px 12px;
     }
 
-    /* ================= PANTALLA 1: SOBRE REAL TIPO VIDEO (SOLAPA EN V + APERTURA DIRECTA) ================= */
+    /* ================= PANTALLA 1: SOBRE_PORTADA CON TRANSICIÓN ================= */
     #envelope-overlay {
       position: fixed;
       inset: 0;
@@ -58,12 +59,37 @@
       height: 100dvh;
       z-index: 100;
       overflow: hidden;
-      perspective: 1800px;
+      background-color: #F4EFE6;
       cursor: pointer;
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease;
+      will-change: opacity, transform;
+    }
+
+    .envelope-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform-origin: 50% 42%;
+      transform: translateY(0) scale(1);
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+      will-change: transform, opacity;
     }
 
     #envelope-overlay.opening {
+      opacity: 0;
+    }
+
+    #envelope-overlay.opening .envelope-photo {
+      transform: translateY(-14%) scale(1.08);
       opacity: 0;
     }
 
@@ -73,157 +99,17 @@
       pointer-events: none;
     }
 
-    .env-base {
-      position: absolute;
-      inset: 0;
-      background: url('papel_sobre.jpg') center/cover no-repeat, #F3ECE0;
-      z-index: 1;
-    }
-
-    /* Pliegues laterales y base del sobre para dar volumen real */
-    .env-folds {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .env-folds::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url('papel_sobre.jpg') center/cover no-repeat, #EFE7D8;
-      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
-      filter: brightness(0.95) drop-shadow(0 -6px 14px rgba(40, 44, 34, 0.16));
-    }
-
-    .env-crease-lines {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      background:
-        linear-gradient(28deg, transparent 49.4%, rgba(94, 107, 78, 0.22) 50%, transparent 50.6%),
-        linear-gradient(-28deg, transparent 49.4%, rgba(94, 107, 78, 0.22) 50%, transparent 50.6%);
-    }
-
-    /* Solapa superior en V invertida (punta hacia abajo, como en el video) */
-    .env-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 76%;
-      z-index: 4;
-      transform-origin: top center;
-      transform-style: preserve-3d;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease 0.25s;
-      filter: drop-shadow(0 14px 24px rgba(34, 38, 28, 0.24));
-    }
-
-    .env-flap::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url('papel_sobre.jpg') center/cover no-repeat, #F7F2E7;
-      clip-path: polygon(0 0, 100% 0, 50% 82%);
-    }
-
-    .env-flap::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0 0, 100% 0, 50% 82%);
-      background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, rgba(94,107,78,0.08) 78%, rgba(72,83,59,0.22) 100%);
-    }
-
-    #envelope-overlay.open .env-flap {
-      transform: rotateX(155deg) translateY(-12%);
-      opacity: 0;
-    }
-
-    /* Sello de lacre ovalado verde oliva */
-    .wax-seal {
-      position: absolute;
-      top: 56%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: clamp(82px, 20vw, 104px);
-      height: clamp(96px, 23vw, 122px);
-      border-radius: 50% 48% 52% 49% / 49% 52% 48% 51%;
-      background:
-        radial-gradient(circle at 30% 26%, rgba(154, 168, 134, 0.97) 0%, rgba(94, 107, 78, 0.99) 55%, rgba(62, 72, 50, 1) 100%);
-      box-shadow:
-        0 12px 26px rgba(32, 36, 26, 0.36),
-        0 4px 8px rgba(32, 36, 26, 0.22),
-        inset 0 2px 5px rgba(255, 255, 255, 0.28),
-        inset 0 -3px 6px rgba(30, 36, 24, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 6;
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-
-    .wax-seal::before {
-      content: "";
-      position: absolute;
-      inset: 9px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(250, 241, 206, 0.4);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28), 0 1px 1px rgba(255, 255, 255, 0.16);
-    }
-
-    .wax-seal span {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 600;
-      font-size: clamp(1.18rem, 3.2vw, 1.48rem);
-      letter-spacing: 0.08em;
-      color: rgba(250, 244, 228, 0.95);
-      text-shadow: 0 1px 2px rgba(25, 30, 20, 0.55);
-      position: relative;
-      z-index: 1;
-    }
-
-    #envelope-overlay.open .wax-seal {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.75);
-      pointer-events: none;
-    }
-
-    .tap-hint {
-      position: absolute;
-      bottom: clamp(46px, 10vh, 96px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 7;
-      white-space: nowrap;
-      font-size: 0.8rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--olive-dark);
-      animation: pulse 2.2s infinite ease-in-out;
-      transition: opacity 0.35s ease;
-    }
-
-    #envelope-overlay.open .tap-hint {
-      opacity: 0;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.6; }
-      50% { opacity: 1; }
-    }
-
     /* ================= SECCIONES A PANTALLA COMPLETA ================= */
     #invitation-main {
       width: 100%;
       opacity: 0;
-      transition: opacity 0.8s ease;
+      transform: scale(0.985);
+      transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #invitation-main.visible {
       opacity: 1;
+      transform: scale(1);
     }
 
     .full-section {
@@ -565,14 +451,14 @@
 
   <button id="music-btn" title="Reproducir / Pausar música" aria-label="Reproducir o pausar música">♪</button>
 
-  <!-- PANTALLA 1: SOBRE REAL A PANTALLA COMPLETA -->
+  <!-- PANTALLA 1: SOBRE_PORTADA CON TRANSICIÓN -->
   <div id="envelope-overlay" role="button" tabindex="0" aria-label="Abrir invitación">
-    <div class="env-base"></div>
-    <div class="env-folds"></div>
-    <div class="env-crease-lines"></div>
-    <div class="env-flap"></div>
-    <div class="wax-seal"><span>J&amp;G</span></div>
-    <div class="tap-hint">Toca el sello para abrir</div>
+    <img
+      class="envelope-photo"
+      src="sobre_portada.jpg"
+      alt="Sobre de invitación Jais y Gregory"
+      onerror="this.onerror=null;this.src='papel_sobre.jpg';"
+    />
   </div>
 
   <!-- INVITACIÓN COMPLETA -->
@@ -716,11 +602,12 @@
       if (opened) return;
       opened = true;
 
+      window.scrollTo({ top: 0, behavior: 'instant' });
       main.classList.add('visible');
-      document.body.classList.remove('locked');
-      document.getElementById('portada').scrollIntoView({ behavior: 'instant' });
 
-      trigger.classList.add('open');
+      requestAnimationFrame(() => {
+        trigger.classList.add('opening');
+      });
 
       audio.play().then(() => {
         musicBtn.classList.add('playing');
@@ -728,12 +615,9 @@
       }).catch(() => {});
 
       setTimeout(() => {
-        trigger.classList.add('opening');
-      }, 480);
-
-      setTimeout(() => {
+        document.body.classList.remove('locked');
         trigger.classList.add('hidden');
-      }, 1350);
+      }, 980);
     }
 
     trigger.addEventListener('click', openEnvelope);
