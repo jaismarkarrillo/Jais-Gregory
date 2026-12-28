@@ -49,7 +49,7 @@
       background-position: 0 0, 10px 12px;
     }
 
-    /* ================= PANTALLA 1: SOBRE MINIMALISTA Y REALISTA ================= */
+    /* ================= PANTALLA 1: SOBRE MINIMALISTA Y REALISTA (FONDO PALETA, SIN FOTO) ================= */
     #envelope-overlay {
       position: fixed;
       inset: 0;
@@ -59,9 +59,7 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background:
-        linear-gradient(rgba(72, 83, 59, 0.34), rgba(94, 107, 78, 0.40)),
-        url('fondo_sobre.jpg') center/cover no-repeat;
+      background: linear-gradient(160deg, #E8E2D5 0%, #C8CEBE 55%, #8D987E 100%);
       transition: opacity 0.9s ease, visibility 0.9s ease;
     }
 
@@ -86,8 +84,8 @@
       background: url('papel_sobre.jpg') center/cover no-repeat, #F4EEE2;
       border-radius: 3px;
       box-shadow:
-        0 34px 74px rgba(32, 36, 26, 0.48),
-        0 12px 26px rgba(32, 36, 26, 0.28),
+        0 34px 74px rgba(32, 36, 26, 0.34),
+        0 12px 26px rgba(32, 36, 26, 0.20),
         inset 0 0 0 1px rgba(158, 130, 71, 0.22);
       transform-style: preserve-3d;
     }
@@ -171,7 +169,7 @@
       filter: brightness(0.97) drop-shadow(0 -3px 6px rgba(58, 52, 38, 0.12));
     }
 
-    /* Solapa superior triangular limpia (sin texto encima, solo papel algodón realista + borde de encaje sutil) */
+    /* Solapa superior triangular limpia */
     .envelope-flap {
       position: absolute;
       top: 0; left: 0; right: 0;
@@ -191,10 +189,9 @@
 
     .flap-front {
       background: url('papel_sobre.jpg') center/cover no-repeat, #F8F3E8;
-      filter: brightness(1.01) drop-shadow(0 8px 14px rgba(45, 40, 28, 0.2));
+      filter: brightness(1.01) drop-shadow(0 8px 14px rgba(45, 40, 28, 0.18));
     }
 
-    /* Sutil línea interior de pliegue/sombra en la solapa */
     .flap-front::after {
       content: "";
       position: absolute;
@@ -214,7 +211,7 @@
       z-index: 1;
     }
 
-    /* Sello de lacre ovalado y realista en verde oliva (inspirado en el relieve de la referencia) */
+    /* Sello de lacre ovalado y realista en verde oliva */
     .wax-seal {
       position: absolute;
       top: 56%;
@@ -226,8 +223,8 @@
       background:
         radial-gradient(circle at 30% 26%, rgba(154, 168, 134, 0.95) 0%, rgba(94, 107, 78, 0.98) 54%, rgba(62, 72, 50, 1) 100%);
       box-shadow:
-        0 10px 22px rgba(32, 36, 26, 0.42),
-        0 3px 6px rgba(32, 36, 26, 0.3),
+        0 10px 22px rgba(32, 36, 26, 0.38),
+        0 3px 6px rgba(32, 36, 26, 0.25),
         inset 0 2px 5px rgba(255, 255, 255, 0.28),
         inset 0 -3px 6px rgba(30, 36, 24, 0.45);
       display: flex;
@@ -237,7 +234,6 @@
       transition: transform 0.32s ease, opacity 0.32s ease;
     }
 
-    /* Aro interno grabado del sello */
     .wax-seal::before {
       content: "";
       position: absolute;
@@ -273,8 +269,7 @@
       font-size: 0.78rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: rgba(252, 251, 248, 0.94);
-      text-shadow: 0 2px 6px rgba(32, 36, 26, 0.55);
+      color: var(--olive-dark);
       animation: pulse 2.2s infinite ease-in-out;
     }
 
@@ -319,28 +314,17 @@
       pointer-events: none;
     }
 
-    .bg-overlay-light {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(252,251,248,0.82) 0%, rgba(252,251,248,0.72) 50%, rgba(252,251,248,0.86) 100%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
     .bg-overlay-soft {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(245,239,228,0.72) 0%, rgba(252,251,248,0.62) 50%, rgba(245,239,228,0.78) 100%);
+      background: linear-gradient(180deg, rgba(245,239,228,0.68) 0%, rgba(252,251,248,0.58) 50%, rgba(245,239,228,0.74) 100%);
       z-index: 1;
       pointer-events: none;
     }
 
-    .bg-overlay-olive {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(72,83,59,0.82) 0%, rgba(94,107,78,0.78) 100%);
-      z-index: 1;
-      pointer-events: none;
+    .closing-bg {
+      background: linear-gradient(180deg, #48533B 0%, #5E6B4E 100%);
+      color: var(--ivory);
     }
 
     .section-inner {
@@ -597,10 +581,8 @@
   <!-- INVITACIÓN COMPLETA (SECCIONES FULL-PAGE) -->
   <main id="invitation-main">
 
-    <!-- PÁGINA 1: PORTADA CON ACUARELA DE LOS NOVIOS Y BARRIO LASTARRIA -->
-    <section class="full-section">
-      <img class="full-bg-img" src="lastarria.jpg" alt="" aria-hidden="true" />
-      <div class="bg-overlay-light"></div>
+    <!-- PÁGINA 1: PORTADA LIMPIA CON ACUARELA DE LOS NOVIOS -->
+    <section class="full-section paper-bg">
       <div class="section-inner">
         <h1 class="script-hero">Jais &amp; Gregory</h1>
         <div class="date-line">27 MARZO, 2027</div>
@@ -632,9 +614,9 @@
       </div>
     </section>
 
-    <!-- PÁGINA 3: CEREMONIA Y RECEPCIÓN (FONDO ACUARELA LAGUNA DE CHICUREO) -->
+    <!-- PÁGINA 3: CEREMONIA Y RECEPCIÓN (ACUARELA DEL LUGAR: casa_loa.jpg) -->
     <section class="full-section">
-      <img class="full-bg-img" src="laguna.jpg" alt="" aria-hidden="true" />
+      <img class="full-bg-img" src="casa_loa.jpg" alt="Acuarela de Casa Loa" />
       <div class="bg-overlay-soft"></div>
       <div class="section-inner">
         <h2 class="section-title">Ceremonia y recepción</h2>
@@ -661,10 +643,8 @@
       </div>
     </section>
 
-    <!-- PÁGINA 5: REGALOS Y MÚSICA JUNTOS (FONDO SUTIL DE BARRIO LASTARRIA) -->
-    <section class="full-section">
-      <img class="full-bg-img" src="lastarria.jpg" alt="" aria-hidden="true" />
-      <div class="bg-overlay-light"></div>
+    <!-- PÁGINA 5: REGALOS Y MÚSICA -->
+    <section class="full-section paper-bg">
       <div class="section-inner">
         <div class="dual-grid">
           <div class="dual-item">
@@ -707,10 +687,8 @@
       </div>
     </section>
 
-    <!-- PÁGINA 7: CIERRE FULL-SCREEN CON LAGUNA DE CHICUREO EN TONO OLIVA -->
-    <section class="full-section" style="color:var(--ivory);">
-      <img class="full-bg-img" src="laguna.jpg" alt="" aria-hidden="true" />
-      <div class="bg-overlay-olive"></div>
+    <!-- PÁGINA 7: CIERRE EN VERDE OLIVA -->
+    <section class="full-section closing-bg">
       <div class="section-inner">
         <h2 class="script-hero" style="color:var(--butter-soft); margin-bottom:10px;">Con amor, Jais &amp; Gregory</h2>
         <div class="divider" style="background:linear-gradient(90deg, transparent, rgba(250,241,206,0.7), transparent);"></div>
