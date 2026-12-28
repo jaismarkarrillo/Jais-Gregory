@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jaisbel &amp; Gregory — 27 de Marzo, 2027</title>
+  <title>Jais &amp; Gregory — 27 de Marzo, 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -49,7 +49,7 @@
       background-position: 0 0, 10px 12px;
     }
 
-    /* ================= PANTALLA 1: SOBRE A PANTALLA COMPLETA SIN CURSOR ================= */
+    /* ================= PANTALLA 1: SOBRE A PANTALLA COMPLETA ================= */
     #envelope-overlay {
       position: fixed;
       inset: 0;
@@ -61,14 +61,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: url('papel_sobre.jpg') center/cover no-repeat, #F4EEE2;
-      cursor: none;
+      background: linear-gradient(160deg, #ECE6D9 0%, #C8D0BE 52%, #8A967B 100%);
       transition: opacity 0.85s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
     }
 
     #envelope-overlay.opening {
       opacity: 0;
-      transform: translateY(100vh);
+      transform: translateY(28px);
     }
 
     #envelope-overlay.hidden {
@@ -82,7 +81,7 @@
       width: 100%;
       height: 100%;
       position: relative;
-      cursor: none;
+      cursor: default;
     }
 
     .envelope {
@@ -202,7 +201,7 @@
     .wax-seal span {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
-      font-size: clamp(1.15rem, 3vw, 1.4rem);
+      font-size: clamp(1.12rem, 3vw, 1.4rem);
       letter-spacing: 0.08em;
       color: rgba(250, 244, 228, 0.94);
       text-shadow: 0 1px 2px rgba(25, 30, 20, 0.55);
@@ -218,15 +217,15 @@
 
     .tap-hint {
       position: absolute;
-      bottom: clamp(32px, 8vh, 64px);
+      bottom: clamp(44px, 10vh, 92px);
       left: 50%;
       transform: translateX(-50%);
       z-index: 7;
-      font-size: 0.78rem;
+      white-space: nowrap;
+      font-size: 0.8rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--olive-dark);
-      white-space: nowrap;
       animation: pulse 2.2s infinite ease-in-out;
       transition: opacity 0.4s ease;
     }
@@ -244,7 +243,7 @@
     #invitation-main {
       width: 100%;
       opacity: 0;
-      transition: opacity 0.8s ease;
+      transition: opacity 0.9s ease;
     }
 
     #invitation-main.visible {
@@ -266,14 +265,20 @@
       scroll-snap-align: start;
     }
 
-    .dresscode-bg-section {
-      background: url('laguna.jpg') center/cover no-repeat;
-    }
-
-    .dresscode-bg-overlay {
+    .full-bg-img {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(252,251,248,0.82) 0%, rgba(245,239,228,0.74) 55%, rgba(252,251,248,0.86) 100%);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-overlay-soft {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(252,251,248,0.78) 0%, rgba(245,239,228,0.68) 50%, rgba(252,251,248,0.82) 100%);
       z-index: 1;
       pointer-events: none;
     }
@@ -287,20 +292,20 @@
       font-family: 'Alex Brush', cursive;
       color: var(--butter-soft);
       font-weight: 400;
-      line-height: 1.12;
-      margin-bottom: 10px;
+      line-height: 1.08;
+      margin-bottom: 12px;
     }
 
     .closing-sub {
       display: block;
-      font-size: clamp(1.35rem, 3.6vw, 2.05rem);
+      font-size: clamp(1.7rem, 4.8vw, 2.4rem);
       letter-spacing: 0.04em;
       margin-bottom: 4px;
     }
 
     .closing-names {
       display: block;
-      font-size: clamp(2.1rem, 6.2vw, 3.3rem);
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
       white-space: nowrap;
     }
 
@@ -314,7 +319,7 @@
 
     .script-hero {
       font-family: 'Alex Brush', cursive;
-      font-size: clamp(3.6rem, 10.5vw, 5.8rem);
+      font-size: clamp(3.8rem, 11vw, 6rem);
       color: var(--gold);
       font-weight: 400;
       line-height: 1.02;
@@ -506,7 +511,7 @@
     }
 
     .btn-outline {
-      background: rgba(252,251,248,0.6);
+      background: rgba(252,251,248,0.65);
       color: var(--olive);
       border: 1.5px solid var(--olive);
     }
@@ -606,16 +611,16 @@
   <!-- INVITACIÓN COMPLETA -->
   <main id="invitation-main">
 
-    <!-- PÁGINA 1: PORTADA DE JAISBEL & GREGORY -->
+    <!-- PÁGINA 1: PORTADA DE JAIS & GREGORY -->
     <section class="full-section paper-bg" id="portada">
       <div class="section-inner">
-        <h1 class="script-hero">Jaisbel &amp; Gregory</h1>
+        <h1 class="script-hero">Jais &amp; Gregory</h1>
         <div class="date-line">27 MARZO, 2027</div>
         <p class="quote">
           “Nuestros caminos se encontraron por gracia, nuestros corazones se eligieron por amor y hoy ponemos nuestra unión en las manos de Dios.”
         </p>
         <div class="oval-frame">
-          <img src="pareja.jpg" alt="Jaisbel y Gregory en estilo acuarela" />
+          <img src="pareja.jpg" alt="Jais y Gregory en estilo acuarela" />
         </div>
       </div>
       <div class="scroll-cue">Desliza ↓</div>
@@ -633,7 +638,7 @@
         </div>
         <p style="letter-spacing:0.2em; text-transform:uppercase; font-size:0.78rem; color:var(--sage); margin-bottom:18px;">Guarda la fecha</p>
         <a class="btn btn-olive" target="_blank" rel="noopener"
-           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio+Jaisbel+%26+Gregory&dates=20270327T200000Z/20270328T040000Z&details=Celebraci%C3%B3n+de+matrimonio+de+Jaisbel+y+Gregory&location=Casa+Loa,+San+Vicente+de+lo+Arcaya+Uno+6D1,+Chicureo,+Colina,+RM">
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio+Jais+%26+Gregory&dates=20270327T200000Z/20270328T040000Z&details=Celebraci%C3%B3n+de+matrimonio+de+Jais+y+Gregory&location=Casa+Loa,+San+Vicente+de+lo+Arcaya+Uno+6D1,+Chicureo,+Colina,+RM">
           Agregar a Google Calendar
         </a>
       </div>
@@ -663,8 +668,9 @@
     </section>
 
     <!-- PÁGINA 4: DRESS CODE CON laguna.jpg DE FONDO -->
-    <section class="full-section dresscode-bg-section">
-      <div class="dresscode-bg-overlay"></div>
+    <section class="full-section">
+      <img class="full-bg-img" src="laguna.jpg" alt="Acuarela de referencia para Dress Code" />
+      <div class="bg-overlay-soft"></div>
       <div class="section-inner">
         <h2 class="section-title">Dress Code</h2>
         <div class="divider"></div>
@@ -718,7 +724,7 @@
       </div>
     </section>
 
-    <!-- PÁGINA 7: CIERRE -->
+    <!-- PÁGINA 7: CIERRE CON FONDO VERDE OLIVA -->
     <section class="full-section closing-bg">
       <div class="section-inner">
         <h2 class="closing-title">
@@ -751,17 +757,16 @@
         musicBtn.textContent = '❚❚';
       }).catch(() => {});
 
-      main.classList.add('visible');
-      window.scrollTo(0, 0);
-
       setTimeout(() => {
         overlay.classList.add('opening');
-      }, 450);
+        main.classList.add('visible');
+        document.body.classList.remove('locked');
+        document.getElementById('portada').scrollIntoView({ behavior: 'instant' });
+      }, 650);
 
       setTimeout(() => {
-        document.body.classList.remove('locked');
         overlay.classList.add('hidden');
-      }, 1350);
+      }, 1500);
     }
 
     trigger.addEventListener('click', openEnvelope);
