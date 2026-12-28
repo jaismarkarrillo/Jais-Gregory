@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jais &amp; Gregory — 27 de Marzo, 2027</title>
+  <title>Jaisbel &amp; Gregory — 27 de Marzo, 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -49,18 +49,26 @@
       background-position: 0 0, 10px 12px;
     }
 
-    /* ================= PANTALLA 1: SOBRE MARFIL CON NUEVA DIMENSIÓN Y MOVIMIENTO ================= */
+    /* ================= PANTALLA 1: SOBRE A PANTALLA COMPLETA SIN CURSOR ================= */
     #envelope-overlay {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
       z-index: 100;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: linear-gradient(160deg, #ECE6D9 0%, #C8D0BE 52%, #8A967B 100%);
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      background: url('papel_sobre.jpg') center/cover no-repeat, #F4EEE2;
+      cursor: none;
+      transition: opacity 0.85s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+
+    #envelope-overlay.opening {
+      opacity: 0;
+      transform: translateY(100vh);
     }
 
     #envelope-overlay.hidden {
@@ -71,16 +79,10 @@
 
     .envelope-stage {
       perspective: 1600px;
-      width: min(94vw, 620px);
-      height: min(68vw, 430px);
+      width: 100%;
+      height: 100%;
       position: relative;
-      cursor: pointer;
-      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.72s, opacity 0.9s ease 0.85s;
-    }
-
-    #envelope-overlay.opening .envelope-stage {
-      transform: translateY(82vh) scale(0.96);
-      opacity: 0;
+      cursor: none;
     }
 
     .envelope {
@@ -88,11 +90,6 @@
       width: 100%;
       height: 100%;
       background: url('papel_sobre.jpg') center/cover no-repeat, #F4EEE2;
-      border-radius: 3px;
-      box-shadow:
-        0 30px 64px rgba(32, 36, 26, 0.28),
-        0 10px 22px rgba(32, 36, 26, 0.16),
-        inset 0 0 0 1px rgba(158, 130, 71, 0.22);
       transform-style: preserve-3d;
     }
 
@@ -100,40 +97,7 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, #EAE3D5 0%, #F7F3EA 100%);
-      border-radius: 3px;
       z-index: 1;
-    }
-
-    .letter-card {
-      position: absolute;
-      left: 6%;
-      right: 6%;
-      bottom: 5%;
-      height: 88%;
-      background: var(--ivory);
-      border: 1px solid var(--gold-light);
-      border-radius: 3px;
-      padding: 20px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      z-index: 2;
-      box-shadow: 0 12px 28px rgba(45,42,32,0.16);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
-    }
-
-    .envelope.open .letter-card {
-      transform: translateY(-66%);
-    }
-
-    .letter-card .script-names {
-      font-family: 'Alex Brush', cursive;
-      font-size: clamp(2.1rem, 6.2vw, 3.1rem);
-      color: var(--gold);
-      line-height: 1.05;
     }
 
     .envelope-pocket {
@@ -142,7 +106,6 @@
       z-index: 3;
       pointer-events: none;
       overflow: hidden;
-      border-radius: 3px;
     }
 
     .envelope-pocket::before,
@@ -210,8 +173,8 @@
       top: 56%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: clamp(68px, 16vw, 84px);
-      height: clamp(80px, 19vw, 98px);
+      width: clamp(74px, 18vw, 96px);
+      height: clamp(88px, 21vw, 112px);
       border-radius: 50% 48% 52% 49% / 49% 52% 48% 51%;
       background:
         radial-gradient(circle at 30% 26%, rgba(154, 168, 134, 0.96) 0%, rgba(94, 107, 78, 0.98) 54%, rgba(62, 72, 50, 1) 100%);
@@ -239,16 +202,12 @@
     .wax-seal span {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
-      font-size: clamp(1.08rem, 2.8vw, 1.32rem);
+      font-size: clamp(1.15rem, 3vw, 1.4rem);
       letter-spacing: 0.08em;
       color: rgba(250, 244, 228, 0.94);
       text-shadow: 0 1px 2px rgba(25, 30, 20, 0.55);
       position: relative;
       z-index: 1;
-    }
-
-    .envelope-stage:hover .wax-seal {
-      transform: translate(-50%, -50%) scale(1.06);
     }
 
     .envelope.open .wax-seal {
@@ -258,11 +217,16 @@
     }
 
     .tap-hint {
-      margin-top: 28px;
+      position: absolute;
+      bottom: clamp(32px, 8vh, 64px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 7;
       font-size: 0.78rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--olive-dark);
+      white-space: nowrap;
       animation: pulse 2.2s infinite ease-in-out;
       transition: opacity 0.4s ease;
     }
@@ -280,7 +244,7 @@
     #invitation-main {
       width: 100%;
       opacity: 0;
-      transition: opacity 0.9s ease;
+      transition: opacity 0.8s ease;
     }
 
     #invitation-main.visible {
@@ -302,9 +266,42 @@
       scroll-snap-align: start;
     }
 
+    .dresscode-bg-section {
+      background: url('laguna.jpg') center/cover no-repeat;
+    }
+
+    .dresscode-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(252,251,248,0.82) 0%, rgba(245,239,228,0.74) 55%, rgba(252,251,248,0.86) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
     .closing-bg {
       background: linear-gradient(180deg, #48533B 0%, #5E6B4E 100%);
       color: var(--ivory);
+    }
+
+    .closing-title {
+      font-family: 'Alex Brush', cursive;
+      color: var(--butter-soft);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .closing-sub {
+      display: block;
+      font-size: clamp(1.35rem, 3.6vw, 2.05rem);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .closing-names {
+      display: block;
+      font-size: clamp(2.1rem, 6.2vw, 3.3rem);
+      white-space: nowrap;
     }
 
     .section-inner {
@@ -317,7 +314,7 @@
 
     .script-hero {
       font-family: 'Alex Brush', cursive;
-      font-size: clamp(3.8rem, 11vw, 6rem);
+      font-size: clamp(3.6rem, 10.5vw, 5.8rem);
       color: var(--gold);
       font-weight: 400;
       line-height: 1.02;
@@ -368,27 +365,6 @@
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
-      display: block;
-    }
-
-    /* Imagen vertical debajo del Dress Code (laguna.jpg) */
-    .dresscode-img-wrap {
-      width: min(76vw, 340px);
-      margin: 26px auto 0;
-      padding: 10px;
-      background: #FFFFFF;
-      border: 1px solid var(--bone-dark);
-      border-radius: 14px;
-      box-shadow: 0 14px 32px rgba(45,42,32,0.12);
-      overflow: hidden;
-    }
-
-    .dresscode-img-wrap img {
-      width: 100%;
-      height: auto;
-      max-height: 450px;
-      object-fit: cover;
-      border-radius: 8px;
       display: block;
     }
 
@@ -608,18 +584,11 @@
 
   <button id="music-btn" title="Reproducir / Pausar música" aria-label="Reproducir o pausar música">♪</button>
 
-  <!-- PANTALLA 1: SOLO EL SOBRE MARFIL CON SELLO VERDE OLIVA -->
+  <!-- PANTALLA 1: SOBRE A PANTALLA COMPLETA -->
   <div id="envelope-overlay">
     <div class="envelope-stage" id="envelope-trigger" role="button" tabindex="0" aria-label="Abrir invitación">
       <div class="envelope" id="envelope">
         <div class="envelope-interior"></div>
-
-        <div class="letter-card">
-          <p style="font-size:0.6rem; color:var(--sage); letter-spacing:0.16em; text-transform:uppercase;">Con la bendición de Dios</p>
-          <div class="script-names">Jais &amp; Gregory</div>
-          <p style="font-size:0.72rem; letter-spacing:0.2em; color:var(--olive);">27 MARZO, 2027</p>
-        </div>
-
         <div class="envelope-pocket"></div>
         <div class="envelope-bottom"></div>
 
@@ -637,16 +606,16 @@
   <!-- INVITACIÓN COMPLETA -->
   <main id="invitation-main">
 
-    <!-- PÁGINA 1: PORTADA LIMPIA SIN FONDO DE LUGAR -->
-    <section class="full-section paper-bg">
+    <!-- PÁGINA 1: PORTADA DE JAISBEL & GREGORY -->
+    <section class="full-section paper-bg" id="portada">
       <div class="section-inner">
-        <h1 class="script-hero">Jais &amp; Gregory</h1>
+        <h1 class="script-hero">Jaisbel &amp; Gregory</h1>
         <div class="date-line">27 MARZO, 2027</div>
         <p class="quote">
           “Nuestros caminos se encontraron por gracia, nuestros corazones se eligieron por amor y hoy ponemos nuestra unión en las manos de Dios.”
         </p>
         <div class="oval-frame">
-          <img src="pareja.jpg" alt="Jais y Gregory en estilo acuarela" />
+          <img src="pareja.jpg" alt="Jaisbel y Gregory en estilo acuarela" />
         </div>
       </div>
       <div class="scroll-cue">Desliza ↓</div>
@@ -664,7 +633,7 @@
         </div>
         <p style="letter-spacing:0.2em; text-transform:uppercase; font-size:0.78rem; color:var(--sage); margin-bottom:18px;">Guarda la fecha</p>
         <a class="btn btn-olive" target="_blank" rel="noopener"
-           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio+Jais+%26+Gregory&dates=20270327T200000Z/20270328T040000Z&details=Celebraci%C3%B3n+de+matrimonio+de+Jais+y+Gregory&location=Casa+Loa,+San+Vicente+de+lo+Arcaya+Uno+6D1,+Chicureo,+Colina,+RM">
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Matrimonio+Jaisbel+%26+Gregory&dates=20270327T200000Z/20270328T040000Z&details=Celebraci%C3%B3n+de+matrimonio+de+Jaisbel+y+Gregory&location=Casa+Loa,+San+Vicente+de+lo+Arcaya+Uno+6D1,+Chicureo,+Colina,+RM">
           Agregar a Google Calendar
         </a>
       </div>
@@ -693,17 +662,15 @@
       </div>
     </section>
 
-    <!-- PÁGINA 4: DRESS CODE + laguna.jpg DEBAJO -->
-    <section class="full-section paper-bg">
+    <!-- PÁGINA 4: DRESS CODE CON laguna.jpg DE FONDO -->
+    <section class="full-section dresscode-bg-section">
+      <div class="dresscode-bg-overlay"></div>
       <div class="section-inner">
         <h2 class="section-title">Dress Code</h2>
         <div class="divider"></div>
         <p class="quote" style="margin-bottom:0; max-width:480px;">
           Te pedimos evitar vestir de <strong style="font-style:normal; color:var(--olive);">blanco</strong> y <strong style="font-style:normal; color:var(--olive);">amarillo</strong>.
         </p>
-        <div class="dresscode-img-wrap">
-          <img src="laguna.jpg" alt="Acuarela de referencia para Dress Code" />
-        </div>
       </div>
     </section>
 
@@ -751,10 +718,13 @@
       </div>
     </section>
 
-    <!-- PÁGINA 7: CIERRE CON FONDO VERDE OLIVA -->
+    <!-- PÁGINA 7: CIERRE -->
     <section class="full-section closing-bg">
       <div class="section-inner">
-        <h2 class="script-hero" style="color:var(--butter-soft); margin-bottom:10px;">Con amor, Jais &amp; Gregory</h2>
+        <h2 class="closing-title">
+          <span class="closing-sub">Con amor,</span>
+          <span class="closing-names">Jais &amp; Gregory</span>
+        </h2>
         <div class="divider" style="background:linear-gradient(90deg, transparent, rgba(250,241,206,0.7), transparent);"></div>
         <p style="letter-spacing:0.3em; text-transform:uppercase; font-size:0.95rem; color:rgba(252,251,248,0.92);">27 · 03 · 2027</p>
       </div>
@@ -781,15 +751,17 @@
         musicBtn.textContent = '❚❚';
       }).catch(() => {});
 
+      main.classList.add('visible');
+      window.scrollTo(0, 0);
+
       setTimeout(() => {
         overlay.classList.add('opening');
-        main.classList.add('visible');
-      }, 720);
+      }, 450);
 
       setTimeout(() => {
         document.body.classList.remove('locked');
         overlay.classList.add('hidden');
-      }, 1950);
+      }, 1350);
     }
 
     trigger.addEventListener('click', openEnvelope);
