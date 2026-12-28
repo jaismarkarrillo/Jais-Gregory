@@ -1,0 +1,19 @@
+INVITACIÓN DE MATRIMONIO — JAIS & GREGORY (V6)
+==============================================
+
+Contenido incluido en esta carpeta (todo listo, no falta ningún archivo):
+- index.html       -> Invitación interactiva a pantalla completa
+- papel_sobre.jpg  -> Textura realista de papel algodón para el sobre
+- fondo_sobre.jpg  -> Fondo en tonos verde oliva y marfil
+- pareja.jpg       -> Ilustración de Jais & Gregory en estilo acuarela
+- lastarria.jpg    -> Acuarela de Barrio Lastarria (portada y sección Regalos/Música)
+- laguna.jpg       -> Acuarela de Laguna de Chicureo (solapa del sobre, Ceremonia y cierre)
+- musica.mp3       -> Canción instrumental de fondo (Coming Up Roses)
+
+Cómo verla en tu computador:
+1. Descomprime este archivo .zip.
+2. Haz doble clic en "index.html".
+
+Cómo publicarla gratis en un link para WhatsApp:
+1. Entra a https://app.netlify.com/drop
+2. Arrastra la carpeta completa (descomprimida) al recuadro.
