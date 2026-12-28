@@ -154,21 +154,28 @@
       font-family: 'Alex Brush', cursive;
       color: var(--butter-soft);
       font-weight: 400;
-      line-height: 1.08;
-      margin-bottom: 12px;
+      line-height: 1.06;
+      margin-bottom: 14px;
     }
 
     .closing-sub {
       display: block;
-      font-size: clamp(1.7rem, 4.8vw, 2.4rem);
+      font-size: clamp(1.7rem, 4.8vw, 2.35rem);
       letter-spacing: 0.04em;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
 
     .closing-names {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: clamp(2.5rem, 7.6vw, 3.85rem);
+      line-height: 1.04;
+    }
+
+    .closing-names span {
       display: block;
-      font-size: clamp(2.1rem, 6.2vw, 3.35rem);
-      line-height: 1.15;
     }
 
     .closing-verse {
@@ -605,7 +612,10 @@
       <div class="section-inner">
         <h2 class="closing-title">
           <span class="closing-sub">Con amor,</span>
-          <span class="closing-names">Jaisbel Carrillo &amp; Gregory Martinez</span>
+          <span class="closing-names">
+            <span>Jaisbel Carrillo</span>
+            <span>&amp; Gregory Martinez</span>
+          </span>
         </h2>
         <div class="divider" style="background:linear-gradient(90deg, transparent, rgba(250,241,206,0.7), transparent);"></div>
         <p style="letter-spacing:0.3em; text-transform:uppercase; font-size:0.95rem; color:rgba(252,251,248,0.92);">27 · 03 · 2027</p>
